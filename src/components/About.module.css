@@ -31,7 +31,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
-  max-width: 778px;
+  max-width: 640px;
   margin: 0 auto;
 }
 
@@ -192,11 +192,12 @@
     height: 125px;
   }
 
+  
   .vvRabbit {
-    right: 11px;
-    width: 200px;
-    height: 180px;
-  }
+  right: 54px;
+  width: 120px;
+  height: auto;
+}
 
   .contacts {
     margin-top: 56px;
