@@ -31,14 +31,14 @@ export const cases: CaseData[] = [
       {
         id: 'phone-left',
         screens: [
-          '/images/case1/left-1.webp',
-          '/images/case1/left-2.webp',],
+          '/images/case1/nleft-1.webp',
+          '/images/case1/nleft-2.webp',],
       },
       {
         id: 'phone-right',
         screens: [
-          '/images/case1/right-1.webp',
-          '/images/case1/right-2.webp',],
+          '/images/case1/nright-1.webp',
+          '/images/case1/nright-2.webp',],
       },
     ],
 

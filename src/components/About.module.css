@@ -222,6 +222,7 @@
   .description {
     /* max-width: 68%; */
     white-space: pre-line;
+
   }
 
   .sberStar {
@@ -304,6 +305,7 @@
   }
 
   .card {
+    height: 136px;
     padding: 16px 22px;
   }
 
@@ -311,10 +313,11 @@
     font-size: 14px;
   }
 
-  .description {
-    font-size: 9px;
+  .description  {
+    font-size: 8px;
     white-space: pre-line;
-    /* max-width: 75%; */
+        margin-bottom: -2px;
+        margin-top: auto;
   }
 
   .contact {
