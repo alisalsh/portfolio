@@ -3,25 +3,32 @@ import styles from './About.module.css';
 
 const aboutCards = [
   {
-    title: 'Стажировалась в Сбере\nкак UI/UX-дизайнер',
+    className: styles.cardSber,
+    title: 'Стажировалась в Сбере\nкак UI/UX-дизайнер',
     description:
-      'проектировала виджеты, занималась витриной привилегий в Премиальном обслуживании',
+      'проектировала виджеты,\nзанималась витриной привилегий\nв Премиальном обслуживании',
+    image: '/sberstar.svg',
+    imageClass: styles.sberStar,
   },
   {
-    title: 'Сотрудничала с сетью\nмагазинов ВкусВилл',
+    className: styles.cardVkusvill,
+    title: 'Сотрудничала с сетью\nмагазинов ВкусВилл',
     description:
-      'разработала дизайн упаковки, сейчас она в серийном производстве',
-    link: 'https://www.behance.net/gallery/244537549/Packaging-Vkusvill',
+      'разработала дизайн упаковки,\nсейчас она в серийном производстве',
+    image: '/vvrabbit.svg',
+    imageClass: styles.vvRabbit,
   },
   {
-    title: 'Сотрудничала\nс Web-3 продуктом',
+    className: styles.cardWeb,
+    title: 'Сотрудничала\nс Web-3 продуктом',
     description:
-      'разработала дизайн приложения, пользовательские сценарии; некоммерческий проект',
+      'разработала дизайн приложения\nи пользовательские сценарии',
   },
   {
-    title: 'Оформляла проекты\nи мероприятия ВУЗа',
+    className: styles.cardUniversity,
+    title: 'Оформляла проекты\nи мероприятия ВУЗа',
     description:
-      'а ещё занималась монтажом и редактурой в Дирекции мультимедиа Московского Политеха',
+      'а ещё занималась монтажом\nи редактурой в Дирекции мультимедиа',
   },
 ];
 
@@ -32,29 +39,22 @@ function About() {
 
       <div className={styles.grid}>
         {aboutCards.map((card, index) => (
-          <article className={styles.card} key={index}>
-            <div className={styles.cardHeader}>
+          <article
+            className={`${styles.card} ${card.className}`}
+            key={index}
+          >
+            <h3>{card.title}</h3>
+
+            <p className={styles.description}>
+              {card.description}
+            </p>
+
+            {card.image && (
               <img
-                className={styles.rabbit}
-                src="/rabbit.svg"
+                className={card.imageClass}
+                src={card.image}
                 alt=""
               />
-
-              <h3>{card.title}</h3>
-            </div>
-
-            <p className={styles.description}>{card.description}</p>
-
-            {card.link && (
-              <a
-                className={styles.link}
-                href={card.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Посмотреть проект ВкусВилл на Behance"
-              >
-                <img src="/deeplink.svg" alt="" />
-              </a>
             )}
           </article>
         ))}

@@ -1,49 +1,70 @@
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(3, 128px);
-  column-gap: 12px;
-  row-gap: 12px;
-  width: 100%;
-  justify-content: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 8px;
+  row-gap: 10px;
+  width: calc(100% - 24px);
+  margin: 0 auto;
+  box-sizing: border-box;
+  justify-items: center;
 }
 
 .step {
-  width: 128px;
-  height: 105px;
-  padding-top: 14px;
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  max-width: 112px;
+  min-width: 0;
+  aspect-ratio: 133 / 105;
   box-sizing: border-box;
+  padding: 12px 10px;
 
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
 
-  background: var(--color-black);
-  color: var(--color-white);
+  background: #FFFFFF;
+  color: var(--color-black);
+  border: 1px solid #00000000;
   border-radius: 8px;
 
   animation: stepAppear 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-.number {
-  color: #F8C7DC;
-  font-size: 12px;
-  font-weight: 600;
-  align-self: flex-start;
-  padding-left: 10px;
+/* Чередование белых и розовых карточек */
+.step:nth-child(even) {
+  background: #00000000;
+  border-color: #00000000;
 }
 
-.step p {
-  margin: 0;
-  width: 112px;
-  font-size: 12px;
+/* Номер */
+.number {
+  color: #000000;
+  font-size: 10px;
   line-height: 1.21;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  padding: 0;
+  margin: 0;
+  align-self: flex-start;
+}
+
+/* Описание */
+.step p {
+  position: static;
+  width: 100%;
+  margin: 12px 0 0;
+
+  color: var(--color-black);
+  font-size: 13px;
+  line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
+/* Анимация */
 @keyframes stepAppear {
   from {
     opacity: 0;
@@ -57,90 +78,55 @@
 }
 
 /* Узкие десктопы и небольшие ноутбуки */
-
 @media (min-width: 441px) and (max-width: 950px) {
   .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: 10px;
+    column-gap: 8px;
     row-gap: 10px;
-    width: calc(100% - 48px);
-    max-width: 540px;
-    margin-left: auto;
-    margin-right: auto;
   }
 
   .step {
-    width: 100%;
-    height: 96px;
-    padding-top: 11px;
-    gap: 9px;
-  }
-
-  .number {
-    font-size: 10px;
-    padding-left: 8px;
+    padding: 10px 8px;
   }
 
   .step p {
-    width: calc(100% - 16px);
     font-size: 10px;
-    line-height: 1.2;
+    margin-top: 10px;
   }
 }
 
-/* Мобильные */
-
+/* Все мобильные */
 @media (max-width: 440px) {
   .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
     column-gap: 8px;
-    row-gap: 8px;
+    row-gap: 10px;
   }
 
   .step {
-    width: 100%;
-    min-width: 0;
-    height: 100px;
-    padding-top: 11px;
-    gap: 9px;
-  }
-
-  .number {
-    font-size: 10px;
-    padding-left: 8px;
+    padding: 10px 8px;
+    border-radius: 8px;
   }
 
   .step p {
-    width: calc(100% - 16px);
     font-size: 10px;
-    line-height: 1.2;
+    margin-top: 10px;
   }
 }
 
 /* Очень узкие экраны */
-
 @media (max-width: 360px) {
   .steps {
     column-gap: 6px;
-    row-gap: 6px;
+    row-gap: 8px;
   }
 
   .step {
-    min-height: 112px;
-    height: auto;
-    padding: 10px 5px;
-    gap: 8px;
-  }
-
-  .number {
-    font-size: 9px;
-    padding-left: 4px;
+    padding: 8px 7px;
   }
 
   .step p {
-    width: calc(100% - 8px);
-    font-size: 9px;
-    line-height: 1.2;
+    font-size: 10px;
+    margin-top: 8px;
   }
 }
 

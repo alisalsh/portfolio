@@ -42,17 +42,20 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
   overflow-x: hidden;
+  
 }
 
 body,
@@ -60,6 +63,7 @@ button,
 input,
 textarea {
   font-family: var(--font-main);
+  
 }
 
 button,

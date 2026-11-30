@@ -362,7 +362,7 @@
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 350px) {
   .playground {
     min-height: 620px;
     border-radius: 42px 42px 0 0;
